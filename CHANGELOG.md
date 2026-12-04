@@ -31,3 +31,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rewards popup, then settles the `journey` grants), and `JourneyFlow`: `AnnounceOverMapAsync` plays the design's
   return to home (map, rewards, New Journey, Episode Unlocked), `OpenMapAsync` for the widget. A popup without a view
   logs a warning: rewards are still credited, announcements stay pending. Texts (`JourneyText`) under `journey.*`.
+- **Default views** (`Runtime.UI/Assets/Prefabs`, plain art, in the read-only Addressables group `Journey`): the map
+  (`JourneyMapPopup`: own canvas at sorting order 1500, the hub's section bar lifted above it while it is open, a card
+  per episode, smooth scroll to the current one), the episode card (`JourneyEpisodeCardView`: thumbnail loaded through
+  `IJourneyArtProvider` and cover-fitted, `???` while locked, parts per state and parts that alternate down the map),
+  the Episode Unlocked and Rewards popups (`JourneyTapToClosePopup`: taps count after a short delay, then the hint
+  fades in) and the New Journey popup (`JourneySlideToConfirm`). The tap-to-close and New Journey popups can draw
+  their own backdrop instead of the shared popup dim.
+- **`JourneyArtProvider`**: the default `IJourneyArtProvider`, Addressables when installed (`SONAT_ADDRESSABLES`),
+  else `Resources`; one handle per load.
+- **Editor** (`Sonat.Journey.Editor`): `Sonat/Journey/Register Addressables`, `Sonat/Journey/Copy Group To Project` (for
+  a game that re-skins the views in its own group) and `Sonat/Journey/Rebuild Default Views (package authoring)`.

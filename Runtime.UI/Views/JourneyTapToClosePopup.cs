@@ -18,6 +18,9 @@ namespace Sonat.Journey.UI
         [SerializeField] private TMP_Text m_Title;
         [SerializeField] private TMP_Text m_Hint;
         [SerializeField, Min(0f)] private float m_TapDelay = 0.6f;
+        [Tooltip("The design's own overlay, drawn instead of the shared popup dim (whose opacity is the same for every " +
+                 "popup). It fades in on open. Leave empty to use the shared dim.")]
+        [SerializeField] private Graphic m_Backdrop;
 
         private float m_OpenedAt;
 
@@ -26,6 +29,8 @@ namespace Sonat.Journey.UI
 
         protected abstract string TitleText { get; }
         protected abstract string HintText { get; }
+
+        public override bool DimsBackground => m_Backdrop == null;
 
         protected override void OnSetup()
         {
@@ -37,6 +42,7 @@ namespace Sonat.Journey.UI
         {
             await base.Bind(target, ct);
             m_OpenedAt = Time.unscaledTime;
+            JourneyBackdrop.FadeIn(m_Backdrop);
             if (m_Title != null) m_Title.text = TitleText;
             if (m_Hint != null) m_Hint.text = HintText;
             RevealHintAsync(ct).Forget();

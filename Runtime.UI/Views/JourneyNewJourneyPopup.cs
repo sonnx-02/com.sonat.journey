@@ -3,6 +3,7 @@ using Cysharp.Threading.Tasks;
 using Sonat.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Sonat.Journey.UI
 {
@@ -15,6 +16,11 @@ namespace Sonat.Journey.UI
         [SerializeField] private TMP_Text m_Title;
         [SerializeField] private TMP_Text m_Subtitle;
         [SerializeField] private JourneySlideToConfirm m_Slide;
+        [Tooltip("The design's own overlay, drawn instead of the shared popup dim (whose opacity is the same for every " +
+                 "popup). It fades in on open. Leave empty to use the shared dim.")]
+        [SerializeField] private Graphic m_Backdrop;
+
+        public override bool DimsBackground => m_Backdrop == null;
 
         protected override void OnSetup()
         {
@@ -25,6 +31,7 @@ namespace Sonat.Journey.UI
         public override async UniTask Bind(JourneyNewJourneyAnnouncement target, CancellationToken ct = default)
         {
             await base.Bind(target, ct);
+            JourneyBackdrop.FadeIn(m_Backdrop);
             if (m_Title != null && target != null) m_Title.text = JourneyText.Title(target.Info.Title);
             if (m_Subtitle != null) m_Subtitle.text = JourneyText.Get(JourneyText.NewJourneyKey, "New Journey unlocked!");
             if (m_Slide != null)

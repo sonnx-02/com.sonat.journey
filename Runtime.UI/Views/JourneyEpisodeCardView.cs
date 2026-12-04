@@ -10,7 +10,8 @@ namespace Sonat.Journey.UI
 {
     /// <summary>
     /// The package's episode card: the episode's thumbnail, name and level range, with parts that only show while the
-    /// episode is locked (a tint, a padlock), being played or finished. A locked card names the episode "???".
+    /// episode is locked (a tint, a padlock), being played or finished, and parts that alternate from one episode to the
+    /// next. A locked card names the episode "???".
     /// The photo is loaded through <see cref="IJourneyArtProvider"/>; an <see cref="AspectRatioFitter"/> on it is kept
     /// at the sprite's aspect, so with <see cref="AspectRatioFitter.AspectMode.EnvelopeParent"/> under a mask it covers
     /// its frame whatever the thumbnail's size.
@@ -29,6 +30,13 @@ namespace Sonat.Journey.UI
 
         [Tooltip("Shown only once every level of the episode is beaten.")]
         [SerializeField] private GameObject[] m_Finished = Array.Empty<GameObject>();
+
+        [Tooltip("Shown only on the 1st, 3rd, 5th… episode: one side of a decoration that alternates down the map, " +
+                 "such as photo tape.")]
+        [SerializeField] private GameObject[] m_EvenOnly = Array.Empty<GameObject>();
+
+        [Tooltip("Shown only on the 2nd, 4th, 6th… episode: the other side of an alternating decoration.")]
+        [SerializeField] private GameObject[] m_OddOnly = Array.Empty<GameObject>();
 
         [Tooltip("Name a locked episode instead of showing journey.locked_title (\"???\").")]
         [SerializeField] private bool m_RevealLockedTitle;
@@ -65,6 +73,9 @@ namespace Sonat.Journey.UI
             SetActive(m_Locked, locked);
             SetActive(m_Current, state == JourneyEpisodeState.Current);
             SetActive(m_Finished, state == JourneyEpisodeState.Claimable || state == JourneyEpisodeState.Claimed);
+            bool even = episode.Index % 2 == 0;
+            SetActive(m_EvenOnly, even);
+            SetActive(m_OddOnly, !even);
 
             if (!samePhoto)
                 LoadPhoto(episode.Data.thumbnail);
