@@ -9,7 +9,9 @@
     "Sonat.Localization",
     "R3.Unity",
     "UniTask",
-    "Unity.TextMeshPro"
+    "Unity.TextMeshPro",
+    "Unity.Addressables",
+    "Unity.ResourceManager"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
@@ -21,6 +23,11 @@
       "name": "com.sonat.localization",
       "expression": "",
       "define": "SONAT_LOCALIZATION"
+    },
+    {
+      "name": "com.unity.addressables",
+      "expression": "",
+      "define": "SONAT_ADDRESSABLES"
     }
   ],
   "noEngineReferences": false

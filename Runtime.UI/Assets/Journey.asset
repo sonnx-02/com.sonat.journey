@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Journey
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Journey
+  m_GUID: 214ca860e320182448ba9704b2864532
+  m_SerializeEntries:
+  - m_GUID: 2baba4ed30495f64d855d57f855ab5b5
+    m_Address: Sonat.Journey.UI.IJourneyRewardsPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 347aab87fafc0eb40be735721393957b
+    m_Address: Sonat.Journey.UI.IJourneyMapPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6e742e5b4ef386e4dbce523560ff5108
+    m_Address: Sonat.Journey.UI.IJourneyEpisodeUnlockedPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff5050fbd113424498b942a7751e59a3
+    m_Address: Sonat.Journey.UI.IJourneyNewJourneyPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: acd94459afa14f14ab92212fe94ab296, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: daf9ae3deb74d01419acfde6c75568b1, type: 2}
+    - {fileID: 11400000, guid: d6ac0a2389a045446bd9f6cd86cb38d1, type: 2}
