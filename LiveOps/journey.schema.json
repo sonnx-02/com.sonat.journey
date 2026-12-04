@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sonat.games/schemas/journey.v1.json",
+  "title": "Journey data patch v1 (asset key \"journey\")",
+  "description": "Patch for the built-in Resources/JourneyData, sent as the LiveOps asset \"journey\" or from any other source a game feeds to ApplyDataPatch. Every patch starts from the built-in data: fields present replace the built-in values, missing fields keep them. Unknown fields are rejected here so typos surface before release; the client itself ignores them. Level ranges are cumulative: episodes are laid end to end over every journey in order, so episode N starts right after episode N-1 ends. Progress is the player's level, so changing levelCount or the order moves players between episodes; claims and seen popups are kept by id.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional link to this schema, for editors."
+    },
+    "id": {
+      "type": "string",
+      "const": "journey",
+      "description": "Feature id. Present because the default-data snapshot sends the asset as authored; the client keeps its built-in id whatever a patch says, so only the authored value is accepted."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "Master switch. false hides the journey (widget, screen, popups, Home backgrounds) and holds rewards; progress keeps following the level, so switching it back on shows finished episodes as claimable."
+    },
+    "unlockLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Levels the player must have beaten before the journey shows; 0 = from the start."
+    },
+    "journeysMode": {
+      "type": "string",
+      "enum": ["override", "append"],
+      "default": "override",
+      "description": "override: journeys replaces the built-in list. append: journeys is added after the built-in list; a journey whose id is already built in adds its new episodes (by id) to the end of that journey. Use append to add content without a build. Ignored without journeys. Any other value logs a warning and overrides."
+    },
+    "journeys": {
+      "type": "array",
+      "description": "Journeys in play order. An entry without an id, with a duplicate id or without a valid episode is skipped with a warning.",
+      "items": { "$ref": "#/definitions/journey" }
+    }
+  },
+  "definitions": {
+    "journey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "episodes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable id. The \"new journey\" popup is shown once per id."
+        },
+        "title": {
+          "type": "string",
+          "description": "Localization key of the journey name (e.g. journey.forest_retreat); shown as is when the key is missing."
+        },
+        "episodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/episode" }
+        }
+      }
+    },
+    "episode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "levelCount"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable id, unique across every journey. Claims and the \"episode unlocked\" popup are stored by id; renaming an id makes a finished episode claimable again."
+        },
+        "title": {
+          "type": "string",
+          "description": "Localization key of the episode name (e.g. journey.episode.cozy_beginnings); shown as is when the key is missing."
+        },
+        "levelCount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Levels in the episode. An entry with 0 or less is skipped with a warning."
+        },
+        "thumbnail": {
+          "type": "string",
+          "description": "Addressables address of the card picture, e.g. Journey/Thumbs/paris. The app must ship or host it."
+        },
+        "background": {
+          "type": "string",
+          "description": "Addressables address of the Home background while this episode is current, e.g. Journey/Backgrounds/paris. While it downloads or when it fails the game keeps the nearest background it has."
+        },
+        "rewards": {
+          "type": "array",
+          "description": "Granted once when the episode's last level is beaten. Resources the app does not know are skipped with a warning.",
+          "items": { "$ref": "#/definitions/reward" }
+        }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource", "amount"],
+      "properties": {
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Resource key from the game's SonatResourceConfig, e.g. coin or unlimited_lives."
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Amount; for a time-limited resource such as unlimited_lives, in seconds (3600 = 1 hour)."
+        }
+      }
+    }
+  }
+}

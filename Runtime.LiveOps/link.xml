@@ -1,0 +1,4 @@
+<!-- Keeps the [Service]-discovered LiveOps feature alive under IL2CPP stripping (see Runtime/link.xml). -->
+<linker>
+  <assembly fullname="Sonat.Journey.LiveOps" preserve="all"/>
+</linker>

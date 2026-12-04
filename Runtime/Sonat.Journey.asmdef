@@ -1,0 +1,23 @@
+{
+  "name": "Sonat.Journey",
+  "rootNamespace": "Sonat.Journey",
+  "references": [
+    "Sonat.Core",
+    "Sonat.User.Inventory",
+    "R3.Unity",
+    "Sonat.Analytics"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.sonat.analytics",
+      "expression": "",
+      "define": "SONAT_ANALYTICS"
+    }
+  ],
+  "noEngineReferences": false
+}

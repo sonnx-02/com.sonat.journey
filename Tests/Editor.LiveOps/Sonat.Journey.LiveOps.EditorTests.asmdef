@@ -1,0 +1,44 @@
+{
+  "name": "Sonat.Journey.LiveOps.EditorTests",
+  "rootNamespace": "Sonat.Journey.LiveOps.EditorTests",
+  "references": [
+    "Sonat.Journey",
+    "Sonat.Journey.LiveOps",
+    "Sonat.Journey.EditorTests",
+    "Sonat.Core",
+    "Sonat.User.Inventory",
+    "Sonat.LiveOps",
+    "R3.Unity"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll",
+    "R3.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "SONAT_LIVEOPS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.sonat.liveops",
+      "expression": "",
+      "define": "SONAT_LIVEOPS"
+    },
+    {
+      "name": "com.sonat.liveops",
+      "expression": "2.0.0",
+      "define": "SONAT_JOURNEY_LIVEOPS_RESOLVE"
+    }
+  ],
+  "noEngineReferences": false
+}

@@ -1,0 +1,49 @@
+{
+  "name": "com.sonat.journey",
+  "version": "0.1.0",
+  "displayName": "Sonat Journey",
+  "description": "Journey: the level path split into episodes (a landmark, a background and a reward each), grouped in journeys. Progress follows the player's level; LiveOps changes the content.",
+  "unity": "2022.3",
+  "author": {
+    "name": "Sonat"
+  },
+  "license": "MIT",
+  "keywords": [
+    "sonat",
+    "liveops",
+    "journey",
+    "episode",
+    "progression"
+  ],
+  "dependencies": {
+    "com.cysharp.r3": "1.3.1",
+    "com.cysharp.unitask": "2.5.10",
+    "com.sonat.core": "1.8.2",
+    "com.sonat.ui": "2.4.1",
+    "com.sonat.user.inventory": "1.5.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "org.nuget.r3": "1.3.1"
+  },
+  "sonat": {
+    "update": {
+      "priority": "optional",
+      "reason": "First release: adds the Journey feature (episodes by level range, episode rewards, unlock and new-journey popups, LiveOps data under the key 'journey').",
+      "breaking": false,
+      "migration": ""
+    },
+    "optionalIntegrations": [
+      {
+        "package": "com.sonat.liveops",
+        "description": "Compiles Sonat.Journey.LiveOps: LiveOpsJourneyService applies the LiveOps static data 'journey' to the journey data. From liveops 2.0.0 an overrides patch is applied over the build's Default row first."
+      },
+      {
+        "package": "com.sonat.analytics",
+        "description": "Sends journey_episode_complete, journey_reward_claim and journey_new_unlocked."
+      },
+      {
+        "package": "com.sonat.localization",
+        "description": "Journey views translate the data title keys and their own texts (journey.*); without it the English fallbacks show."
+      }
+    ]
+  }
+}

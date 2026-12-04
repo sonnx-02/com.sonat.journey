@@ -1,0 +1,4 @@
+<!-- Sonat.Core finds services by reflection ([Service]); keep the whole assembly under IL2CPP stripping. -->
+<linker>
+  <assembly fullname="Sonat.Journey" preserve="all"/>
+</linker>

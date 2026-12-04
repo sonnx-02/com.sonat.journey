@@ -1,0 +1,35 @@
+{
+  "name": "Sonat.Journey.EditorTests",
+  "rootNamespace": "Sonat.Journey.EditorTests",
+  "references": [
+    "Sonat.Journey",
+    "Sonat.Core",
+    "Sonat.User.Inventory",
+    "R3.Unity",
+    "Sonat.Analytics"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll",
+    "R3.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.sonat.analytics",
+      "expression": "",
+      "define": "SONAT_ANALYTICS"
+    }
+  ],
+  "noEngineReferences": false
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Sonat.Journey.LiveOps",
+  "rootNamespace": "Sonat.Journey.LiveOps",
+  "references": [
+    "Sonat.Core",
+    "Sonat.LiveOps",
+    "Sonat.Journey",
+    "Sonat.User.Inventory"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "defineConstraints": [
+    "SONAT_LIVEOPS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.sonat.liveops",
+      "expression": "",
+      "define": "SONAT_LIVEOPS"
+    },
+    {
+      "name": "com.sonat.liveops",
+      "expression": "2.0.0",
+      "define": "SONAT_JOURNEY_LIVEOPS_RESOLVE"
+    }
+  ],
+  "noEngineReferences": false
+}

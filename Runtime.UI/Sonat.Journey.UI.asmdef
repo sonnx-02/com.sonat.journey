@@ -1,0 +1,27 @@
+{
+  "name": "Sonat.Journey.UI",
+  "rootNamespace": "Sonat.Journey.UI",
+  "references": [
+    "Sonat.Journey",
+    "Sonat.Core",
+    "Sonat.UI",
+    "Sonat.User.Inventory",
+    "Sonat.Localization",
+    "R3.Unity",
+    "UniTask",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.sonat.localization",
+      "expression": "",
+      "define": "SONAT_LOCALIZATION"
+    }
+  ],
+  "noEngineReferences": false
+}

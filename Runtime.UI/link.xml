@@ -1,0 +1,4 @@
+<!-- Keeps the [Service]-discovered reward presenter and the views alive under IL2CPP stripping (see Runtime/link.xml). -->
+<linker>
+  <assembly fullname="Sonat.Journey.UI" preserve="all"/>
+</linker>

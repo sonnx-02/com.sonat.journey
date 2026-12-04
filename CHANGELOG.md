@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-04
+
+### Added
+- **Journey data** (`JourneyData : ServiceConfigAsset<IJourneyService>`): journeys of episodes, each with an id, a
+  title key, a level count, a thumbnail and a background address, and rewards. Game data in `Resources/JourneyData`,
+  package default in `Resources/Sonat.Journey/DefaultJourneyData`.
+- **`JourneyMap`**: episodes laid end to end on the level path (cumulative ranges across journeys); entries without
+  an id, with a duplicate id or without levels are skipped with a warning.
+- **`IJourneyService` / `JourneyService`**: episode states (Locked, Current, Claimable, Claimed) from the levels
+  beaten (`IJourneyLevelProvider`), current episode and journey, progress in the current episode, claims as pending
+  inventory grants (source `journey`), pending "episode unlocked" and "new journey" announcements. State stores claims
+  and seen popups by id. On the first run, episodes finished before the feature existed are claimed and seen without
+  a reward.
+- **LiveOps** (`Sonat.Journey.LiveOps`, with `com.sonat.liveops`): `LiveOpsJourneyService` applies the static data
+  `journey`, the cached manifest before the first-run baseline, and from liveops 2.0.0 (`SONAT_JOURNEY_LIVEOPS_RESOLVE`)
+  a JSON Patch over the build's Default row. `journeysMode: append` adds journeys or episodes without a build.
+  Schema: `LiveOps/journey.schema.json`.
+- **Analytics** (with `com.sonat.analytics`): `journey_episode_complete`, `journey_reward_claim`,
+  `journey_new_unlocked`.
+- **UI flow** (`Sonat.Journey.UI`): popup contracts (`IJourneyMapPopup`, `IJourneyRewardsPopup`,
+  `IJourneyNewJourneyPopup`, `IJourneyEpisodeUnlockedPopup`, `IJourneyEpisodeCard`), `JourneyRewardPresenter` (shows the
+  rewards popup, then settles the `journey` grants), and `JourneyFlow`: `AnnounceOverMapAsync` plays the design's
+  return to home (map, rewards, New Journey, Episode Unlocked), `OpenMapAsync` for the widget. A popup without a view
+  logs a warning: rewards are still credited, announcements stay pending. Texts (`JourneyText`) under `journey.*`.
