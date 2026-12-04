@@ -28,9 +28,9 @@ namespace Sonat.Journey.UI
             new Dictionary<Sprite, List<AsyncOperationHandle<Sprite>>>();
 #endif
 
-        public void Init() { }
+        public virtual void Init() { }
 
-        public void Dispose()
+        public virtual void Dispose()
         {
 #if SONAT_ADDRESSABLES
             foreach (var handles in m_Handles.Values)

@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fades in) and the New Journey popup (`JourneySlideToConfirm`). The tap-to-close and New Journey popups can draw
   their own backdrop instead of the shared popup dim.
 - **`JourneyArtProvider`**: the default `IJourneyArtProvider`, Addressables when installed (`SONAT_ADDRESSABLES`),
-  else `Resources`; one handle per load.
+  else `Resources`; one handle per load. A game extends it (`Init`, `Dispose`, `LoadSpriteAsync` and `Release` are
+  virtual), for example to download remote art first, and registers it at a higher order.
 - **Editor** (`Sonat.Journey.Editor`): `Sonat/Journey/Register Addressables`, `Sonat/Journey/Copy Group To Project` (for
   a game that re-skins the views in its own group) and `Sonat/Journey/Rebuild Default Views (package authoring)`.
