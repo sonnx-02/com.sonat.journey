@@ -149,6 +149,59 @@ namespace Sonat.Journey.Editor
             return added;
         }
 
+        /// <summary>
+        /// Addressables adds every imported group asset to the settings when the project has no group of that name, so
+        /// the package group comes back on each fresh import (a new clone, a deleted Library, a package update), even
+        /// in a project that re-skins the views. Its addresses would then shadow the project's own entries. While
+        /// another group registers any of the package group's addresses, the package group is taken out again.
+        /// </summary>
+        [InitializeOnLoadMethod]
+        private static void Init()
+        {
+            Schedule();
+            AddressableAssetSettings.OnModificationGlobal += OnSettingsModified;
+        }
+
+        private static void OnSettingsModified(AddressableAssetSettings settings,
+            AddressableAssetSettings.ModificationEvent change, object data)
+        {
+            // The import that adds the group reports it as a batch modification.
+            if (change == AddressableAssetSettings.ModificationEvent.GroupAdded ||
+                change == AddressableAssetSettings.ModificationEvent.BatchModification)
+                Schedule();
+        }
+
+        private static void Schedule()
+        {
+            // delayCall never fires in batch mode, and a CI build must not pick the base views.
+            if (Application.isBatchMode) DropShadowedPackageGroup();
+            else
+            {
+                EditorApplication.delayCall -= DropShadowedPackageGroup;
+                EditorApplication.delayCall += DropShadowedPackageGroup;
+            }
+        }
+
+        internal static void DropShadowedPackageGroup()
+        {
+            var settings = AddressableAssetSettingsDefaultObject.Settings;
+            var package = PackageGroup;
+            if (settings == null || package == null || !settings.groups.Contains(package)) return;
+
+            var own = new HashSet<string>(package.entries.Select(e => e.address));
+            var shadowing = settings.groups
+                .Where(g => g != null && g != package)
+                .Where(g => g.entries.Any(e => own.Contains(e.address)))
+                .Select(g => g.Name)
+                .ToList();
+            if (shadowing.Count == 0) return;
+
+            settings.groups.Remove(package);
+            settings.SetDirty(AddressableAssetSettings.ModificationEvent.GroupRemoved, package, true, true);
+            Debug.Log($"{LogPrefix} Took the package group '{package.Name}' out of the Addressables settings: " +
+                      $"{string.Join(", ", shadowing)} already registers the journey views.");
+        }
+
         private static HashSet<string> ExistingAddresses(AddressableAssetSettings settings) =>
             new HashSet<string>(settings.groups.Where(g => g != null).SelectMany(g => g.entries).Select(e => e.address));
 

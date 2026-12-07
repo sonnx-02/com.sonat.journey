@@ -1,6 +1,6 @@
 {
   "name": "com.sonat.journey",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Sonat Journey",
   "description": "Journey: the level path split into episodes (a landmark, a background and a reward each), grouped in journeys. Progress follows the player's level; LiveOps changes the content.",
   "unity": "2022.3",
@@ -26,8 +26,8 @@
   },
   "sonat": {
     "update": {
-      "priority": "optional",
-      "reason": "First release: adds the Journey feature (episodes by level range, episode rewards, unlock and new-journey popups, LiveOps data under the key 'journey').",
+      "priority": "recommended",
+      "reason": "In 0.1.0 a fresh import (a new clone, a deleted Library, a package update) put the package Addressables group back into the settings, so a game that re-skins the journey views could load the base views instead; 0.1.1 takes the package group out while another group registers the same addresses.",
       "breaking": false,
       "migration": ""
     },

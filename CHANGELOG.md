@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
+### Fixed
+- A fresh import (a new clone, a deleted Library, a package update) no longer brings the base views back over a
+  game's re-skinned ones. Addressables adds every imported group asset to the settings when the project has no group
+  of that name, so the package `Journey` group came back with the same addresses as the game's entries.
+  `JourneyAddressablesSetup` now takes the package group out again, on domain load and after the group is imported,
+  while another group registers any of its addresses. A project that uses the package group as is keeps it.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added
